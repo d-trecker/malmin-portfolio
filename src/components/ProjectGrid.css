@@ -1,0 +1,69 @@
+.grid-section {
+  padding: 6rem 3rem 8rem;
+}
+
+.grid-section__header {
+  margin-bottom: 3rem;
+}
+
+.grid-section__label {
+  display: block;
+  font-size: 0.65rem;
+  font-weight: 500;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 0.6rem;
+}
+
+.grid-section__title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(1.8rem, 3vw, 2.75rem);
+  font-weight: 700;
+  color: var(--text-primary);
+  letter-spacing: -0.01em;
+}
+
+/* Grid */
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5px;
+}
+
+.project-grid__item--wide {
+  grid-column: span 2;
+}
+
+/* On wide items the aspect ratio should be wider */
+.project-grid__item--wide .card__image-wrap {
+  aspect-ratio: 16 / 9;
+}
+
+@media (max-width: 900px) {
+  .project-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .project-grid__item--wide {
+    grid-column: span 2;
+  }
+}
+
+@media (max-width: 540px) {
+  .grid-section {
+    padding: 4rem 1.5rem 6rem;
+  }
+
+  .project-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .project-grid__item--wide {
+    grid-column: span 1;
+  }
+
+  .project-grid__item--wide .card__image-wrap {
+    aspect-ratio: 4 / 3;
+  }
+}
