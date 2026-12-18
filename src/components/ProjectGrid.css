@@ -24,20 +24,33 @@
   letter-spacing: -0.01em;
 }
 
-/* Grid */
+/* Grid: sizes are chosen so every row is full. 3 columns: one 2x2 feature, two
+   wide and seven single cards. 2 columns: "wide-desktop" drops to a single card. */
 .project-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 1.5px;
+  gap: 2px;
 }
 
-.project-grid__item--wide {
+.project-grid__item--feature {
+  grid-column: span 2;
+  grid-row: span 2;
+}
+
+.project-grid__item--wide,
+.project-grid__item--wide-desktop {
   grid-column: span 2;
 }
 
-/* On wide items the aspect ratio should be wider */
-.project-grid__item--wide .card__image-wrap {
-  aspect-ratio: 16 / 9;
+.project-grid__item .card,
+.project-grid__item .card__image-wrap {
+  height: 100%;
+}
+
+/* Twice as wide as a 4:3 card at the same height */
+.project-grid__item--wide .card__image-wrap,
+.project-grid__item--wide-desktop .card__image-wrap {
+  aspect-ratio: 8 / 3;
 }
 
 @media (max-width: 900px) {
@@ -45,25 +58,36 @@
     grid-template-columns: repeat(2, 1fr);
   }
 
-  .project-grid__item--wide {
-    grid-column: span 2;
+  .project-grid__item--feature {
+    grid-row: auto;
+  }
+
+  .project-grid__item--wide .card__image-wrap {
+    aspect-ratio: 2 / 1;
+  }
+
+  .project-grid__item--wide-desktop {
+    grid-column: auto;
+  }
+
+  .project-grid__item--wide-desktop .card__image-wrap {
+    aspect-ratio: 4 / 3;
+  }
+}
+
+@media (max-width: 600px) {
+  .grid-section {
+    padding: 4rem 1.5rem 6rem;
   }
 }
 
 @media (max-width: 540px) {
-  .grid-section {
-    padding: 4rem 1.5rem 6rem;
-  }
-
   .project-grid {
     grid-template-columns: 1fr;
   }
 
+  .project-grid__item--feature,
   .project-grid__item--wide {
-    grid-column: span 1;
-  }
-
-  .project-grid__item--wide .card__image-wrap {
-    aspect-ratio: 4 / 3;
+    grid-column: auto;
   }
 }

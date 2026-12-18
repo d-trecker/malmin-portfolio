@@ -12,10 +12,11 @@ export default function Navbar() {
 
   return (
     <nav className={`navbar ${scrolled ? 'navbar--scrolled' : ''}`}>
-      <span className="navbar__logo">EM</span>
+      <a href="#top" className="navbar__logo" aria-label="Eliana Malmin, home">EM</a>
       <ul className="navbar__links">
         <li><a href="#apparel">Apparel</a></li>
-        <li><a href="#anime" className="navbar__link--coming">Anime</a></li>
+        <li><a href="#personal">Personal Work</a></li>
+        <li><a href="#resume">Resume</a></li>
         <li><a href="#contact">Contact</a></li>
       </ul>
     </nav>

@@ -1,38 +1,50 @@
 import { useState } from 'react'
+import { projectPhotos } from '../data/projects'
 import './ProjectCard.css'
 
-export default function ProjectCard({ project }) {
+export default function ProjectCard({ project, onOpen }) {
   const [imgError, setImgError] = useState(false)
+  const count = projectPhotos(project).length
 
   return (
-    <article className="card">
-      <div className="card__image-wrap">
+    <button
+      type="button"
+      className="card"
+      onClick={onOpen}
+      aria-haspopup="dialog"
+      aria-label={`${project.title}: open gallery`}
+    >
+      <span className="card__image-wrap">
         {!imgError ? (
           <img
             src={project.cover}
-            alt={project.title}
+            alt=""
             className="card__image"
+            style={{ objectFit: project.fit, background: project.coverBg }}
             onError={() => setImgError(true)}
           />
         ) : (
-          <div className="card__placeholder">
+          <span className="card__placeholder">
             <span>{project.title.charAt(0)}</span>
-          </div>
+          </span>
         )}
-        <div className="card__overlay">
-          <div className="card__overlay-content">
-            <p className="card__client">{project.client}</p>
-            <h3 className="card__title">{project.title}</h3>
-            <p className="card__role">{project.role}</p>
+        <span className="card__overlay">
+          <span className="card__overlay-content">
+            {project.client && <span className="card__client">{project.client}</span>}
+            <span className="card__title">{project.title}</span>
+            {project.role && <span className="card__role">{project.role}</span>}
             {project.description && (
-              <p className="card__description">{project.description}</p>
+              <span className="card__description">{project.description}</span>
             )}
             {project.credit && (
-              <p className="card__credit">{project.credit}</p>
+              <span className="card__credit">{project.credit}</span>
             )}
-          </div>
-        </div>
-      </div>
-    </article>
+            <span className="card__more">
+              {count > 1 ? `View ${count} photos` : 'View larger'}
+            </span>
+          </span>
+        </span>
+      </span>
+    </button>
   )
 }

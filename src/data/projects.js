@@ -1,6 +1,7 @@
 export const projects = [
   {
     id: 'templates',
+    size: 'feature',
     title: 'Pre-Production Template Design',
     role: 'Template Designer',
     client: 'Jakroo',
@@ -8,6 +9,9 @@ export const projects = [
       "Collaborated with Jakroo's Production Department and Factory to enhance fabric patterns for design-ready use — backend and customer facing. Items of note include: Echelon SS (developed for UHC Cycling in 2016), Fondo 2.0, and 2018 Triathlon full apparel line.",
     credit: null,
     cover: 'images/templates/cover.jpg',
+    // Show the whole image in the grid instead of cropping it, on a matching background
+    fit: 'contain',
+    coverBg: '#ffffff',
     category: 'apparel',
   },
   {
@@ -18,6 +22,10 @@ export const projects = [
     description: null,
     credit: 'Photography: Jonathan Devich — Epic Images',
     cover: 'images/uhc/cover.jpg',
+    more: [
+      { src: 'images/uhc/2.jpg' },
+      { src: 'images/uhc/3.jpg' },
+    ],
     category: 'apparel',
   },
   {
@@ -28,6 +36,22 @@ export const projects = [
     description: null,
     credit: 'Photography: Jamie Blades',
     cover: 'images/canada/cover.jpg',
+    more: [
+      { src: 'images/canada/2.jpg' },
+      { src: 'images/canada/3.jpg' },
+    ],
+    category: 'apparel',
+  },
+  {
+    // TODO: waiting on Eliana's text; the title comes from the photo's filename
+    id: 'complex-design',
+    title: 'Complex Design Pre-Production',
+    role: null,
+    client: null,
+    description: null,
+    credit: null,
+    cover: 'images/complex/cover.jpg',
+    size: 'wide',
     category: 'apparel',
   },
   {
@@ -38,6 +62,10 @@ export const projects = [
     description: null,
     credit: 'Photo courtesy of Team Pivot Cycles - OTE / Jakroo',
     cover: 'images/pivot/cover.jpg',
+    more: [
+      { src: 'images/pivot/2.jpg' },
+      { src: 'images/pivot/3.jpg' },
+    ],
     category: 'apparel',
   },
   {
@@ -48,6 +76,12 @@ export const projects = [
     description: null,
     credit: 'Photography: Tone Coughlin, Liz Arky, Jennifer Aist (@jenaist1)',
     cover: 'images/kikkan/cover.jpg',
+    coverCredit: 'Photography: Tone Coughlin and Liz Arky',
+    more: [
+      { src: 'images/kikkan/2.jpg', credit: 'Photography: Tone Coughlin and Liz Arky' },
+      { src: 'images/kikkan/3.jpg', credit: 'Photography: Jennifer Aist (@jenaist1)' },
+      { src: 'images/kikkan/4.jpg', credit: 'Photography: Jennifer Aist (@jenaist1)' },
+    ],
     category: 'apparel',
   },
   {
@@ -78,6 +112,9 @@ export const projects = [
     description: null,
     credit: null,
     cover: 'images/designlab/cover.jpg',
+    fit: 'contain',
+    coverBg: '#f3f5f8',
+    size: 'wide-desktop',
     category: 'apparel',
   },
   {
@@ -91,3 +128,11 @@ export const projects = [
     category: 'apparel',
   },
 ]
+
+// Every photo for a project, cover first, each with the credit that applies to it
+export function projectPhotos(project) {
+  return [
+    { src: project.cover, credit: project.coverCredit ?? project.credit },
+    ...(project.more ?? []).map(photo => ({ credit: project.credit, ...photo })),
+  ]
+}

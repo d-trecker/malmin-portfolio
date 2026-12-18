@@ -1,16 +1,31 @@
-# React + Vite
+# Eliana Malmin Portfolio
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Portfolio website for Eliana Malmin, an apparel designer and illustrator. It includes apparel design projects with photo galleries, personal work, a resume, and contact links.
 
-Currently, two official plugins are available:
+Built with React and Vite, and hosted on GitHub Pages at https://d-trecker.github.io/malmin-portfolio/
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Running locally
 
-## React Compiler
+Requires Node 20.19 or newer.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+```
+npm install
+npm run dev
+```
 
-## Expanding the Oxlint configuration
+## Deploying
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+```
+npm run deploy
+```
+
+This builds the site and publishes it to the `gh-pages` branch.
+
+## Where things are
+
+- `src/data/projects.js`: project text and photo lists
+- `public/images/`: project photos
+- `public/resume/`: downloadable resume PDF
+- `src/components/`: page sections
+
+All artwork and photos belong to their respective owners.

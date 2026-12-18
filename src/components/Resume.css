@@ -1,0 +1,133 @@
+.resume {
+  width: 100%;
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 8rem 3rem 6rem;
+  font-weight: 400;
+  font-size: 0.95rem;
+  line-height: 1.7;
+  color: #c9c7c7;
+}
+
+.resume__header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 2rem;
+  flex-wrap: wrap;
+}
+
+.resume__name {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2.5rem, 6vw, 3.75rem);
+  line-height: 1.1;
+  color: var(--text-primary);
+  margin-bottom: 0.75rem;
+}
+
+.resume__contact {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.5rem;
+  font-size: 0.85rem;
+}
+
+.resume__contact a,
+.resume__list a {
+  color: var(--accent-light);
+  overflow-wrap: anywhere;
+}
+
+.resume__contact a:hover,
+.resume__list a:hover {
+  text-decoration: underline;
+}
+
+.resume__download {
+  padding: 0.8rem 1.5rem;
+  background: var(--accent);
+  color: #1a1a1a;
+  font-size: 0.85rem;
+  font-weight: 600;
+  transition: background 0.2s ease;
+}
+
+.resume__download:hover {
+  background: var(--accent-light);
+}
+
+.resume__section {
+  margin-top: 3rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--border);
+}
+
+.resume__section h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.4rem;
+  color: var(--accent);
+  margin-bottom: 1rem;
+}
+
+.resume strong {
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.resume__list {
+  list-style: none;
+}
+
+.resume__list li + li {
+  margin-top: 0.4rem;
+}
+
+.resume__job + .resume__job {
+  margin-top: 2.5rem;
+}
+
+.resume__job-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0 1.5rem;
+}
+
+.resume__job-head h3 {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.resume__job-head span {
+  font-size: 0.85rem;
+}
+
+.resume__job-role {
+  color: var(--accent-light);
+  margin-bottom: 0.75rem;
+}
+
+.resume__points {
+  padding-left: 1.1rem;
+}
+
+.resume__points li + li {
+  margin-top: 0.5rem;
+}
+
+.resume__points li::marker {
+  color: var(--accent);
+}
+
+.resume__refs {
+  margin-top: 2rem;
+  font-style: italic;
+}
+
+@media (max-width: 600px) {
+  .resume {
+    padding: 6rem 1.5rem 4rem;
+  }
+}

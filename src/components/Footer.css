@@ -32,6 +32,28 @@
   letter-spacing: 0.08em;
 }
 
+.footer__right {
+  text-align: right;
+}
+
+.footer__links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.5rem 2rem;
+  margin-bottom: 1rem;
+  font-size: 0.9rem;
+  font-weight: 400;
+}
+
+.footer__links a {
+  color: var(--accent-light);
+}
+
+.footer__links a:hover {
+  text-decoration: underline;
+}
+
 .footer__copy {
   font-size: 0.65rem;
   color: var(--text-muted);
@@ -47,5 +69,13 @@
     flex-direction: column;
     align-items: flex-start;
     gap: 1.5rem;
+  }
+
+  .footer__right {
+    text-align: left;
+  }
+
+  .footer__links {
+    justify-content: flex-start;
   }
 }
