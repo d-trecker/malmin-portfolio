@@ -2,7 +2,7 @@
 
 Portfolio website for Eliana Malmin, an apparel designer and illustrator. It includes apparel design projects with photo galleries, personal work, a resume, and contact links.
 
-Built with React and Vite, and hosted on GitHub Pages at https://d-trecker.github.io/malmin-portfolio/
+Built with React and Vite, and hosted on GitHub Pages at https://elianamalmin.art/
 
 ## Running locally
 
