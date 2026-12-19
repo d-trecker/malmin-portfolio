@@ -19,10 +19,18 @@ export default function Gallery({ project, onClose }) {
     }
   }, [])
 
+  // Keep the current thumbnail in view when there are more than fit
+  useEffect(() => {
+    dialogRef.current
+      .querySelector('.gallery__thumb--active')
+      ?.scrollIntoView({ block: 'nearest', inline: 'center' })
+  }, [index])
+
   const step = by => setIndex(i => (i + by + photos.length) % photos.length)
 
   const onKeyDown = e => {
-    if (!many) return
+    // A focused video uses the arrow keys to seek
+    if (!many || e.target.tagName === 'VIDEO') return
     if (e.key === 'ArrowRight') step(1)
     if (e.key === 'ArrowLeft') step(-1)
   }
@@ -47,12 +55,26 @@ export default function Gallery({ project, onClose }) {
       </button>
 
       <div className="gallery__stage">
-        <img
-          key={photo.src}
-          src={photo.src}
-          alt={many ? `${project.title}, photo ${index + 1} of ${photos.length}` : project.title}
-          className="gallery__image"
-        />
+        {photo.video ? (
+          <video
+            key={photo.video}
+            src={photo.video}
+            poster={photo.src}
+            aria-label={photo.alt}
+            className="gallery__image"
+            controls
+            muted
+            playsInline
+            preload="none"
+          />
+        ) : (
+          <img
+            key={photo.src}
+            src={photo.src}
+            alt={photo.alt ?? (many ? `${project.title}, photo ${index + 1} of ${photos.length}` : project.title)}
+            className="gallery__image"
+          />
+        )}
         {many && (
           <>
             <button type="button" className="gallery__arrow gallery__arrow--prev" onClick={() => step(-1)} aria-label="Previous photo">
@@ -71,6 +93,7 @@ export default function Gallery({ project, onClose }) {
           <h3 className="gallery__title">{project.title}</h3>
           {project.role && <p className="gallery__role">{project.role}</p>}
           {project.description && <p className="gallery__description">{project.description}</p>}
+          {many && <p className="gallery__role">{index + 1} / {photos.length}</p>}
           {photo.credit && <p className="gallery__credit">{photo.credit}</p>}
         </div>
         {many && (
@@ -79,12 +102,12 @@ export default function Gallery({ project, onClose }) {
               <button
                 key={p.src}
                 type="button"
-                className={`gallery__thumb ${i === index ? 'gallery__thumb--active' : ''}`}
+                className={`gallery__thumb ${i === index ? 'gallery__thumb--active' : ''} ${p.video ? 'gallery__thumb--video' : ''}`}
                 onClick={() => setIndex(i)}
-                aria-label={`Show photo ${i + 1}`}
+                aria-label={p.video ? `Show video ${i + 1}` : `Show photo ${i + 1}`}
                 aria-current={i === index}
               >
-                <img src={p.src} alt="" />
+                <img src={p.thumb ?? p.src} alt="" loading="lazy" />
               </button>
             ))}
           </div>

@@ -1,9 +1,6 @@
-import { projects } from '../data/projects'
+import { personalWork } from '../data/personal'
 import ProjectCards from './ProjectCards'
 import './PersonalWork.css'
-
-// Art pieces show up here once projects.js has entries with category: 'personal'
-const pieces = projects.filter(p => p.category === 'personal')
 
 const links = [
   {
@@ -29,7 +26,7 @@ export default function PersonalWork() {
         <span className="grid-section__label">Personal Work</span>
         <h2 className="grid-section__title">Illustration</h2>
       </div>
-      {pieces.length > 0 && <ProjectCards projects={pieces} />}
+      <ProjectCards projects={personalWork} />
       <div className="personal__links">
         {links.map(link => (
           <a key={link.href} className="personal__link" href={link.href} target="_blank" rel="noreferrer">

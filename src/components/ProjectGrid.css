@@ -24,8 +24,11 @@
   letter-spacing: -0.01em;
 }
 
-/* Grid: sizes are chosen so every row is full. 3 columns: one 2x2 feature, two
-   wide and seven single cards. 2 columns: "wide-desktop" drops to a single card. */
+/* Grid: sizes are chosen so every row is full at 3 and 2 columns.
+   feature: 2x2, one full row at 2 columns
+   wide: two columns at both
+   wide-desktop: two columns only when there are 3
+   wide-tablet: two columns only when there are 2 */
 .project-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -70,6 +73,10 @@
     grid-column: auto;
   }
 
+  .project-grid__item--wide-tablet {
+    grid-column: span 2;
+  }
+
   .project-grid__item--wide-desktop .card__image-wrap {
     aspect-ratio: 4 / 3;
   }
@@ -87,7 +94,8 @@
   }
 
   .project-grid__item--feature,
-  .project-grid__item--wide {
+  .project-grid__item--wide,
+  .project-grid__item--wide-tablet {
     grid-column: auto;
   }
 }

@@ -1,17 +1,14 @@
 export const projects = [
   {
-    id: 'templates',
-    size: 'feature',
-    title: 'Pre-Production Template Design',
-    role: 'Template Designer',
-    client: 'Jakroo',
-    description:
-      "Collaborated with Jakroo's Production Department and Factory to enhance fabric patterns for design-ready use — backend and customer facing. Items of note include: Echelon SS (developed for UHC Cycling in 2016), Fondo 2.0, and 2018 Triathlon full apparel line.",
+    // TODO: waiting on Eliana's text; the title comes from the photo's filename
+    id: 'complex-design',
+    title: 'Complex Design Pre-Production',
+    role: null,
+    client: null,
+    description: null,
     credit: null,
-    cover: 'images/templates/cover.jpg',
-    // Show the whole image in the grid instead of cropping it, on a matching background
-    fit: 'contain',
-    coverBg: '#ffffff',
+    cover: 'images/complex/cover.jpg',
+    size: 'wide',
     category: 'apparel',
   },
   {
@@ -40,18 +37,6 @@ export const projects = [
       { src: 'images/canada/2.jpg' },
       { src: 'images/canada/3.jpg' },
     ],
-    category: 'apparel',
-  },
-  {
-    // TODO: waiting on Eliana's text; the title comes from the photo's filename
-    id: 'complex-design',
-    title: 'Complex Design Pre-Production',
-    role: null,
-    client: null,
-    description: null,
-    credit: null,
-    cover: 'images/complex/cover.jpg',
-    size: 'wide',
     category: 'apparel',
   },
   {
@@ -105,6 +90,16 @@ export const projects = [
     category: 'apparel',
   },
   {
+    id: 'customworx',
+    title: 'Jakroo Customworx',
+    role: 'Designer',
+    client: 'Design Marietta & Design Alvise',
+    description: null,
+    credit: 'Photo courtesy of Jakroo',
+    cover: 'images/customworx/cover.jpg',
+    category: 'apparel',
+  },
+  {
     id: 'designlab',
     title: 'Jakroo Designlab',
     role: 'Designer',
@@ -118,13 +113,18 @@ export const projects = [
     category: 'apparel',
   },
   {
-    id: 'customworx',
-    title: 'Jakroo Customworx',
-    role: 'Designer',
-    client: 'Design Marietta & Design Alvise',
-    description: null,
-    credit: 'Photo courtesy of Jakroo',
-    cover: 'images/customworx/cover.jpg',
+    id: 'templates',
+    size: 'wide-tablet',
+    title: 'Pre-Production Template Design',
+    role: 'Template Designer',
+    client: 'Jakroo',
+    description:
+      "Collaborated with Jakroo's Production Department and Factory to enhance fabric patterns for design-ready use — backend and customer facing. Items of note include: Echelon SS (developed for UHC Cycling in 2016), Fondo 2.0, and 2018 Triathlon full apparel line.",
+    credit: null,
+    cover: 'images/templates/cover.jpg',
+    // Show the whole image in the grid instead of cropping it, on a matching background
+    fit: 'contain',
+    coverBg: '#ffffff',
     category: 'apparel',
   },
 ]
@@ -132,7 +132,12 @@ export const projects = [
 // Every photo for a project, cover first, each with the credit that applies to it
 export function projectPhotos(project) {
   return [
-    { src: project.cover, credit: project.coverCredit ?? project.credit },
+    {
+      src: project.cover,
+      alt: project.coverAlt,
+      thumb: project.coverThumb,
+      credit: project.coverCredit ?? project.credit,
+    },
     ...(project.more ?? []).map(photo => ({ credit: project.credit, ...photo })),
   ]
 }

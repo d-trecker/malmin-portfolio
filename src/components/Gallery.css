@@ -106,10 +106,22 @@
 .gallery__thumbs {
   display: flex;
   gap: 0.5rem;
+  min-width: 0;
+  max-width: 100%;
+  padding: 4px;
+  overflow-x: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #555 transparent;
+}
+
+.gallery__info {
   flex-shrink: 0;
+  max-width: 55%;
 }
 
 .gallery__thumb {
+  position: relative;
+  flex-shrink: 0;
   width: 76px;
   height: 58px;
   opacity: 0.5;
@@ -131,7 +143,23 @@
   object-fit: cover;
 }
 
+.gallery__thumb--video::after {
+  content: '▶';
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+  color: #fff;
+  background: rgba(0, 0, 0, 0.35);
+}
+
 @media (max-width: 700px) {
+  .gallery__info {
+    max-width: none;
+  }
+
   .gallery__stage {
     margin: 4rem 1rem 0;
   }
@@ -149,4 +177,11 @@
     gap: 1.25rem;
     padding: 1.25rem 1rem 1.5rem;
   }
+}
+
+/* Size videos to their own shape so the controls match the picture's width */
+video.gallery__image {
+  width: auto;
+  max-width: 100%;
+  margin: 0 auto;
 }

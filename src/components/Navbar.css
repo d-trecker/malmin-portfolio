@@ -38,7 +38,7 @@
   letter-spacing: 0.15em;
   text-transform: uppercase;
   white-space: nowrap;
-  color: var(--text-secondary);
+  color: #d0cece;
   transition: color 0.2s ease;
   position: relative;
 }

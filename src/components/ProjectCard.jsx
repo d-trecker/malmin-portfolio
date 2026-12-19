@@ -20,7 +20,12 @@ export default function ProjectCard({ project, onOpen }) {
             src={project.cover}
             alt=""
             className="card__image"
-            style={{ objectFit: project.fit, background: project.coverBg }}
+            style={{
+              objectFit: project.fit,
+              objectPosition: project.coverPosition,
+              background: project.coverBg,
+            }}
+            loading="lazy"
             onError={() => setImgError(true)}
           />
         ) : (
@@ -40,7 +45,7 @@ export default function ProjectCard({ project, onOpen }) {
               <span className="card__credit">{project.credit}</span>
             )}
             <span className="card__more">
-              {count > 1 ? `View ${count} photos` : 'View larger'}
+              {count > 1 ? `View ${count} ${project.noun ?? 'photos'}` : 'View larger'}
             </span>
           </span>
         </span>
